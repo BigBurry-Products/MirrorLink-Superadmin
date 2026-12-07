@@ -4,6 +4,7 @@ import { deletePlan, listPlans, savePlan } from '../api/superadminApi'
 import { formatCurrency } from '../components/StatusBadge'
 
 const EMPTY_FORM = {
+  _id: '',
   plan_id: '',
   name: '',
   amount: 0,
@@ -46,6 +47,7 @@ export default function PlansPage() {
 
   const openEdit = (plan) => {
     setForm({
+      _id: plan._id || '',
       plan_id: plan.plan_id || '',
       name: plan.name || '',
       amount: plan.amount ?? 0,
