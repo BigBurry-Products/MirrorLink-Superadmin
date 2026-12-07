@@ -162,19 +162,9 @@ export default function PlansPage() {
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto">
           <form onSubmit={handleSubmit} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 my-8">
-            <h2 className="text-lg font-bold text-espresso">Save Subscription Plan</h2>
+            <h2 className="text-lg font-bold text-espresso">{form.plan_id ? 'Edit Subscription Plan' : 'Create Subscription Plan'}</h2>
             <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1">Plan ID</label>
-                <input
-                  required
-                  value={form.plan_id}
-                  onChange={(e) => setForm({ ...form, plan_id: e.target.value })}
-                  placeholder="mirrorlink-pro-monthly"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
-                />
-              </div>
-              <div>
+              <div className="col-span-2">
                 <label className="block text-xs font-semibold text-neutral-700 mb-1">Display Name</label>
                 <input
                   required
@@ -220,20 +210,6 @@ export default function PlansPage() {
                   onChange={(e) => setForm({ ...form, max_mirrors: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
                 />
-              </div>
-              <div className="col-span-2">
-                <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                  Razorpay Plan ID <span className="font-normal text-neutral-400">(leave blank to auto-create on Razorpay)</span>
-                </label>
-                <input
-                  value={form.razorpay_plan_id}
-                  onChange={(e) => setForm({ ...form, razorpay_plan_id: e.target.value })}
-                  placeholder="Auto-generated (plan_...)"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm font-mono"
-                />
-                <p className="text-[11px] text-neutral-400 mt-1">
-                  Razorpay plans are immutable; changing amount, currency, or period creates a new Razorpay plan ID automatically.
-                </p>
               </div>
             </div>
             <div>
