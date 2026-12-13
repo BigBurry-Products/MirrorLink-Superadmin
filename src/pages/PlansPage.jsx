@@ -12,7 +12,6 @@ const EMPTY_FORM = {
   period: 'monthly',
   razorpay_plan_id: '',
   sites: 1,
-  mirrors_per_site: 1,
   max_mirrors: 1,
   total_contents: '',
   description: '',
@@ -55,7 +54,6 @@ export default function PlansPage() {
       period: plan.period || 'monthly',
       razorpay_plan_id: plan.razorpay_plan_id || '',
       sites: plan.sites ?? '',
-      mirrors_per_site: plan.mirrors_per_site ?? '',
       max_mirrors: plan.max_mirrors ?? '',
       total_contents: plan.total_contents ?? '',
       description: plan.description || '',
@@ -131,8 +129,7 @@ export default function PlansPage() {
                 <p className="text-xs text-neutral-600 mt-2">{p.description}</p>
                 <div className="mt-4 grid grid-cols-2 gap-2 text-xs bg-neutral-50 rounded-xl p-3 border border-neutral-100">
                   <div>Sites: <strong>{p.sites ?? 'Unlimited'}</strong></div>
-                  <div>Screens/Site: <strong>{p.mirrors_per_site ?? 'Unlimited'}</strong></div>
-                  <div>Max Screens: <strong>{p.max_mirrors ?? 'Unlimited'}</strong></div>
+                  <div>Total screens: <strong>{p.max_mirrors ?? 'Unlimited'}</strong></div>
                   <div>Total Media: <strong>{p.total_contents ?? 'Unlimited'}</strong></div>
                   <div className="col-span-2 truncate">
                     Razorpay Plan ID: <strong className="font-mono">{p.razorpay_plan_id || 'Not set'}</strong>
@@ -148,13 +145,15 @@ export default function PlansPage() {
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit
                 </button>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(p)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" /> Delete
-                </button>
+                {!p.is_builtin_default && (
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(p)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" /> Delete
+                  </button>
+                )}
               </div>
             </div>
           ))}
@@ -196,24 +195,25 @@ export default function PlansPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1">Sites (blank = unlimited)</label>
+                <label className="block text-xs font-semibold text-neutral-700 mb-1">Total sites (blank = unlimited)</label>
                 <input
-                  type="number"
+                  type="number" min="0" step="1"
                   value={form.sites}
                   onChange={(e) => setForm({ ...form, sites: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1">Max Screens (blank = unlimited)</label>
+                <label className="block text-xs font-semibold text-neutral-700 mb-1">Total screens (blank = unlimited)</label>
                 <input
-                  type="number"
+                  type="number" min="0" step="1"
                   value={form.max_mirrors}
                   onChange={(e) => setForm({ ...form, max_mirrors: e.target.value })}
                   className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
                 />
               </div>
             </div>
+            <p className="text-xs text-neutral-600">Site and screen limits apply across the account. Multiple screens can be assigned to a site within the total screen allowance.</p>
             <div>
               <label className="block text-xs font-semibold text-neutral-700 mb-1">Description</label>
               <input

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Users, Monitor, FolderKanban, CreditCard, ArrowRight, RefreshCw } from 'lucide-react'
+import { Users, Building2, Monitor, FolderKanban, CreditCard, ArrowRight, RefreshCw } from 'lucide-react'
 import { getDashboardOverview } from '../api/superadminApi'
 import StatusBadge, { formatCurrency } from '../components/StatusBadge'
 
@@ -31,7 +31,7 @@ export default function OverviewPage() {
     {
       label: 'Total Tenants',
       value: m.total_tenants ?? '—',
-      sub: `${m.total_sites ?? 0} total sites`,
+      sub: "Registered accounts",
       icon: Users,
       to: '/tenants',
     },
@@ -41,6 +41,13 @@ export default function OverviewPage() {
       sub: `Est. MRR ${formatCurrency(m.estimated_mrr_inr || 0, 'INR')}`,
       icon: CreditCard,
       to: '/subscriptions',
+    },
+    {
+      label: 'Total Sites',
+      value: m.total_sites ?? '—',
+      sub: 'Across all tenants',
+      icon: Building2,
+      to: '/tenants',
     },
     {
       label: 'Screens (Online / Total)',
@@ -80,7 +87,7 @@ export default function OverviewPage() {
         <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
         {cards.map((card) => {
           const Icon = card.icon
           return (
