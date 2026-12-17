@@ -7,6 +7,7 @@ import {
   toggleScreenStatus,
 } from '../api/superadminApi'
 import StatusBadge, { formatCurrency, formatDate, isVideoContent } from '../components/StatusBadge'
+import TenantContactDetails from '../components/TenantContactDetails'
 import UpdateSubscriptionModal from '../components/UpdateSubscriptionModal'
 
 export default function TenantDetailPage() {
@@ -75,9 +76,7 @@ export default function TenantDetailPage() {
             <h1 className="text-2xl font-bold text-espresso">{tenant.full_name || tenant.username}</h1>
             <StatusBadge status={tenant.subscription_status} />
           </div>
-          <p className="text-sm text-neutral-500 mt-1">
-            {tenant.email} {tenant.phone ? `• ${tenant.phone}` : ''} • ID: <span className="font-mono text-xs">{tenant._id}</span>
-          </p>
+          <p className="mt-1 text-sm text-neutral-500">ID: <span className="font-mono text-xs">{tenant._id}</span></p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -99,6 +98,8 @@ export default function TenantDetailPage() {
           </button>
         </div>
       </div>
+
+      <TenantContactDetails email={tenant.email || tenant.username} phone={tenant.phone} />
 
       <div className="flex items-center gap-2 border-b border-neutral-200 overflow-x-auto">
         {[
@@ -142,7 +143,9 @@ export default function TenantDetailPage() {
               ) : screens.map((s) => (
                 <tr key={s._id}>
                   <td className="py-3 px-4">
-                    <div className="font-semibold text-neutral-900">{s.mirror_name || 'Unnamed Screen'}</div>
+                    <Link to={`/screens/${encodeURIComponent(s._id)}`} className="block font-semibold text-espresso underline">
+                      {s.mirror_name || 'Unnamed Screen'}
+                    </Link>
                     <div className="text-[11px] text-neutral-400 font-mono">{s._id}</div>
                   </td>
                   <td className="py-3 px-4 text-xs text-neutral-600">{s.site_name}</td>

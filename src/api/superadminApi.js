@@ -69,6 +69,9 @@ export const updateTenantSubscription = (params) =>
 export const listAllScreens = (params) =>
   superadminRequest('ListAllScreens', params)
 
+export const getScreenDetails = (mirror_id) =>
+  superadminRequest('GetScreenDetails', { mirror_id })
+
 export const toggleScreenStatus = (mirror_id, is_active) =>
   superadminRequest('ToggleScreenStatus', { mirror_id, is_active })
 

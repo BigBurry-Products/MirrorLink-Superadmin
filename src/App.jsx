@@ -7,6 +7,7 @@ import OverviewPage from './pages/OverviewPage'
 import TenantsPage from './pages/TenantsPage'
 import TenantDetailPage from './pages/TenantDetailPage'
 import ScreensPage from './pages/ScreensPage'
+import ScreenDetailPage from './pages/ScreenDetailPage'
 import ContentsPage from './pages/ContentsPage'
 import PlansPage from './pages/PlansPage'
 import SubscriptionsPage from './pages/SubscriptionsPage'
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/tenants" element={<TenantsPage />} />
           <Route path="/tenants/:id" element={<TenantDetailPage />} />
           <Route path="/screens" element={<ScreensPage />} />
+          <Route path="/screens/:id" element={<ScreenDetailPage />} />
           <Route path="/contents" element={<ContentsPage />} />
           <Route path="/plans" element={<PlansPage />} />
           <Route path="/subscriptions" element={<SubscriptionsPage />} />

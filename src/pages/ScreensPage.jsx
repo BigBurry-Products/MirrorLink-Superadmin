@@ -92,7 +92,9 @@ export default function ScreensPage() {
               ) : screens.map((s) => (
                 <tr key={s._id} className="hover:bg-neutral-50/80">
                   <td className="py-3 px-4">
-                    <div className="font-semibold text-neutral-900">{s.mirror_name || 'Unnamed Screen'}</div>
+                    <Link to={`/screens/${encodeURIComponent(s._id)}`} className="block font-semibold text-espresso underline">
+                      {s.mirror_name || 'Unnamed Screen'}
+                    </Link>
                     <div className="text-[11px] font-mono text-neutral-400">{s._id}</div>
                   </td>
                   <td className="py-3 px-4">

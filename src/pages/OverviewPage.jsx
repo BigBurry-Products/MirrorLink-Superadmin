@@ -3,11 +3,89 @@ import { Link } from 'react-router-dom'
 import { Users, Building2, Monitor, FolderKanban, CreditCard, ArrowRight, RefreshCw } from 'lucide-react'
 import { getDashboardOverview } from '../api/superadminApi'
 import StatusBadge, { formatCurrency } from '../components/StatusBadge'
+import ScreenPresenceDetails from './ScreenPresenceDetails'
+
+const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 })
+
+function ScreenStatusChart({ metrics, loading, onDetails }) {
+  const enabled = metrics?.active_screens || 0
+  const live = Math.min(metrics?.online_screens || 0, enabled)
+  const offline = enabled - live
+  const share = enabled ? live / enabled : 0
+
+  return (
+    <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="screen-status-heading">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="screen-status-heading" className="text-sm font-bold text-espresso">Live Screens</h2>
+        <button type="button" onClick={onDetails} aria-haspopup="dialog"
+          className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-semibold text-espresso hover:bg-neutral-50">
+          Details <ArrowRight className="h-3 w-3" />
+        </button>
+      </div>
+      {enabled > 0 ? (
+        <div className="flex flex-wrap items-center gap-5">
+          <div aria-hidden="true" className="h-28 w-28 shrink-0 rounded-full"
+            style={{ background: `conic-gradient(#059669 ${share * 100}%, #fbbf24 0)` }} />
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-bold text-espresso">{live} of {enabled} enabled screens live</p>
+            <ul className="mt-2 space-y-2 text-sm text-neutral-700">
+              <li className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                {live} live · {percent.format(share)}
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
+                {offline} offline · {percent.format(offline / enabled)}
+              </li>
+            </ul>
+          </div>
+        </div>
+      ) : <p className="text-sm text-neutral-500">{loading ? 'Loading screens…' : 'No enabled screens to chart.'}</p>}
+    </section>
+  )
+}
+
+function PlanDistributionChart({ plans, loading }) {
+  const total = plans.reduce((sum, plan) => sum + plan.count, 0)
+  const sorted = [...plans].sort((a, b) => Number(a.plan_id == null) - Number(b.plan_id == null) || b.count - a.count)
+
+  return (
+    <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="plan-distribution-heading">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 id="plan-distribution-heading" className="text-sm font-bold text-espresso">Plan Distribution</h2>
+        <Link to="/plans" className="inline-flex items-center gap-1 text-xs font-semibold text-espresso hover:underline">
+          Manage plans <ArrowRight className="h-3 w-3" />
+        </Link>
+      </div>
+      {plans.length ? (
+        <ul className="space-y-3">
+          {sorted.map(plan => {
+            const share = total ? plan.count / total : 0
+            return (
+              <li key={plan.plan_id ?? 'old-plans'}>
+                <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+                  <span className="font-semibold text-neutral-900">{plan.name}</span>
+                  <span className="tabular-nums text-neutral-600">
+                    {plan.count} {plan.count === 1 ? 'tenant' : 'tenants'} · {percent.format(share)}
+                  </span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-neutral-100" aria-hidden="true">
+                  <div className={`h-full rounded-full ${plan.plan_id == null ? "bg-amber-500" : "bg-emerald-600"}`} style={{ width: `${share * 100}%` }} />
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      ) : <p className="text-xs text-neutral-500">{loading ? 'Loading plans…' : 'No plan data available.'}</p>}
+    </section>
+  )
+}
 
 export default function OverviewPage() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [showScreenDetails, setShowScreenDetails] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -51,8 +129,8 @@ export default function OverviewPage() {
     },
     {
       label: 'Screens (Online / Total)',
-      value: `${m.online_screens ?? 0} / ${m.total_screens ?? 0}`,
-      sub: `${m.active_screens ?? 0} enabled`,
+      value: data ? `${m.online_screens} / ${m.total_screens}` : '—',
+      sub: data ? `${m.active_screens} enabled · online means seen in the last 35s` : 'Online means seen in the last 35s',
       icon: Monitor,
       to: '/screens',
     },
@@ -111,68 +189,48 @@ export default function OverviewPage() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-espresso">Plan Distribution</h2>
-            <Link to="/plans" className="text-xs font-semibold text-espresso hover:underline inline-flex items-center gap-1">
-              Manage <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <div className="space-y-3">
-            {(data?.plan_breakdown || []).map((row) => (
-              <div key={row.plan_id} className="flex items-center justify-between p-3 rounded-xl bg-neutral-50 border border-neutral-100">
-                <div>
-                  <div className="text-sm font-semibold text-neutral-900">{row.name}</div>
-                  <div className="text-xs text-neutral-500">{formatCurrency(row.amount, 'INR')}/mo</div>
-                </div>
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-neutral-200 text-xs font-bold text-espresso">
-                  {row.count} tenants
-                </span>
-              </div>
-            ))}
-            {!loading && !(data?.plan_breakdown || []).length && (
-              <p className="text-xs text-neutral-500">No plan data available.</p>
-            )}
-          </div>
-        </div>
-
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-neutral-200 p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-espresso">Recent Tenants</h2>
-            <Link to="/tenants" className="text-xs font-semibold text-espresso hover:underline inline-flex items-center gap-1">
-              View all <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-neutral-200 text-xs text-neutral-500 uppercase">
-                  <th className="py-2 pr-4 font-semibold">Tenant</th>
-                  <th className="py-2 pr-4 font-semibold">Plan</th>
-                  <th className="py-2 font-semibold">Status</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-100">
-                {(data?.recent_tenants || []).map((t) => (
-                  <tr key={t._id} className="hover:bg-neutral-50">
-                    <td className="py-2.5 pr-4">
-                      <Link to={`/tenants/${t._id}`} className="font-semibold text-espresso hover:underline block">
-                        {t.full_name || t.username || t.email}
-                      </Link>
-                      <span className="text-xs text-neutral-500">{t.email || t.username}</span>
-                    </td>
-                    <td className="py-2.5 pr-4 text-xs font-medium text-neutral-700">{t.plan?.name}</td>
-                    <td className="py-2.5">
-                      <StatusBadge status={t.subscription_status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <ScreenStatusChart metrics={data?.metrics} loading={loading} onDetails={() => setShowScreenDetails(true)} />
+        <PlanDistributionChart plans={data?.plan_breakdown || []} loading={loading} />
       </div>
+
+      {showScreenDetails && <ScreenPresenceDetails onClose={() => setShowScreenDetails(false)} />}
+
+      <section className="rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="recent-tenants-heading">
+        <div className="flex items-center justify-between mb-4">
+          <h2 id="recent-tenants-heading" className="text-sm font-bold text-espresso">Recent Tenants</h2>
+          <Link to="/tenants" className="text-xs font-semibold text-espresso hover:underline inline-flex items-center gap-1">
+            View all <ArrowRight className="w-3 h-3" />
+          </Link>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-neutral-200 text-xs text-neutral-500 uppercase">
+                <th className="py-2 pr-4 font-semibold">Tenant</th>
+                <th className="py-2 pr-4 font-semibold">Plan</th>
+                <th className="py-2 font-semibold">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100">
+              {(data?.recent_tenants || []).map((t) => (
+                <tr key={t._id} className="hover:bg-neutral-50">
+                  <td className="py-2.5 pr-4">
+                    <Link to={`/tenants/${t._id}`} className="font-semibold text-espresso hover:underline block">
+                      {t.full_name || t.username || t.email}
+                    </Link>
+                    <span className="text-xs text-neutral-500">{t.email || t.username}</span>
+                  </td>
+                  <td className="py-2.5 pr-4 text-xs font-medium text-neutral-700">{t.plan?.name}</td>
+                  <td className="py-2.5">
+                    <StatusBadge status={t.subscription_status} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   )
 }
