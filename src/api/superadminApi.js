@@ -28,7 +28,9 @@ export function clearSession() {
 
 export async function superadminRequest(service, payload = {}) {
   const token = getToken()
-  const headers = { 'Content-Type': 'application/json' }
+  const multipart = payload instanceof FormData
+  const headers = multipart ? {} : { 'Content-Type': 'application/json' }
+  if (multipart) payload.set('service', service)
   if (token) {
     headers.Authorization = `Bearer ${token}`
   }
@@ -36,7 +38,7 @@ export async function superadminRequest(service, payload = {}) {
   const response = await fetch(SUPERADMIN_URL, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ service, ...payload }),
+    body: multipart ? payload : JSON.stringify({ service, ...payload }),
   })
 
   const data = await response.json().catch(() => ({}))
