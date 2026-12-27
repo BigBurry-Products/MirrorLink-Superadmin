@@ -1,0 +1,47 @@
+name: Deploy Superadmin to EC2
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: Production
+
+    steps:
+      - name: Pull, rebuild, and restart Superadmin on EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          APP_DIR: ${{ vars.APP_DIR }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://screenpilot.bigburry.com/api' }}
+          VITE_VIEWER_URL: ${{ vars.VITE_VIEWER_URL || 'https://screen.bigburry.com/' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no "${EC2_USER}@${EC2_HOST}" bash -s <<EOF
+            set -e
+            REPO_DIR="${APP_DIR:-\$HOME/mirrorlink/MirrorLink-Superadmin}"
+
+            cd "\$REPO_DIR"
+            git pull origin main
+
+            docker build -t mirrorlink-superadmin \
+              --build-arg VITE_API_URL="${VITE_API_URL}" \
+              --build-arg VITE_VIEWER_URL="${VITE_VIEWER_URL}" \
+              .
+
+            docker rm -f superadmin || true
+            docker run -d --name superadmin --restart unless-stopped \
+              -p 127.0.0.1:4001:80 \
+              mirrorlink-superadmin
+
+            docker image prune -f
+          EOF
+          rm -f ~/.ssh/deploy_key

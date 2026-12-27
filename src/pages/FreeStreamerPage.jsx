@@ -111,18 +111,27 @@ export default function FreeStreamerPage() {
             {update.error && <p className="text-sm text-red-800">{update.error}</p>}
             <ol className="space-y-2">
               {playlist.map((id, index) => (
-                <li key={`${index}-${id}`} className="flex flex-wrap items-center gap-2 rounded-lg bg-cream/60 p-2 text-sm">
-                  <span className="mr-auto">{data.media.find(item => item.id === id)?.title || 'Unavailable media'}</span>
-                  <button className={button} aria-label={`Move item ${index + 1} up`} disabled={busy || index === 0} onClick={() => move(index, -1)}>↑</button>
-                  <button className={button} aria-label={`Move item ${index + 1} down`} disabled={busy || index === playlist.length - 1} onClick={() => move(index, 1)}>↓</button>
-                  <button className={button} disabled={busy} onClick={() => setPlaylist(playlist.filter((_, i) => i !== index))}>Remove</button>
+                <li key={`${index}-${id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-cream/60 p-2 text-sm">
+                  <span className="min-w-0 flex-1 truncate font-medium">{data.media.find(item => item.id === id)?.title || 'Unavailable media'}</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button type="button" className={button} aria-label={`Move item ${index + 1} up`} disabled={busy || index === 0} onClick={() => move(index, -1)}>↑</button>
+                    <button type="button" className={button} aria-label={`Move item ${index + 1} down`} disabled={busy || index === playlist.length - 1} onClick={() => move(index, 1)}>↓</button>
+                    <button type="button" className="rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40" disabled={busy} onClick={() => setPlaylist(playlist.filter((_, i) => i !== index))}>Remove</button>
+                  </div>
                 </li>
               ))}
             </ol>
-            <select aria-label={`Add media to ${name}`} className="max-w-full rounded-lg border p-2 text-sm" value="" disabled={busy || playlist.length >= 100} onChange={event => setPlaylist([...playlist, event.target.value])}>
-              <option value="" disabled>Add media to playlist</option>
-              {data.media.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-            </select>
+            <div className="flex flex-wrap items-center gap-2">
+              <select aria-label={`Add media to ${name}`} className="max-w-full rounded-lg border p-2 text-sm" value="" disabled={busy || playlist.length >= 100} onChange={event => setPlaylist([...playlist, event.target.value])}>
+                <option value="" disabled>Add media to playlist</option>
+                {data.media.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+              </select>
+              {playlist.length > 0 && (
+                <button type="button" className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40" disabled={busy} onClick={() => setPlaylist([])}>
+                  Clear playlist
+                </button>
+              )}
+            </div>
             <div className="flex flex-wrap gap-2">
               <button className={button} disabled={busy || !drafts[slug]} onClick={() => run('SaveFreeStreamerDraft', { slug, playlist }, slug)}>Save draft</button>
               <button className={`${button} bg-espresso text-white`} disabled={busy || queued || !playlist.length} onClick={() => run('PublishFreeStreamer', { slug, playlist }, slug)}>Publish playlist</button>
