@@ -30,7 +30,9 @@ jobs:
             REPO_DIR="${APP_DIR:-\$HOME/mirrorlink/MirrorLink-Superadmin}"
 
             cd "\$REPO_DIR"
-            git pull origin main
+            git fetch origin main
+            git reset --hard origin/main
+            git clean -fd -e .env
 
             docker build -t mirrorlink-superadmin \
               --build-arg VITE_API_URL="${VITE_API_URL}" \
