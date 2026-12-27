@@ -30,26 +30,28 @@ export default function ScreensPage() {
   }, [search, statusFilter, page])
 
   const handleToggle = async (screen) => {
+    setError('')
     try {
       await toggleScreenStatus(screen._id, !screen.is_active)
       load()
     } catch (err) {
-      alert(err.message)
+      setError(err.message)
     }
   }
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-espresso">All Screens</h1>
-        <p className="text-sm text-neutral-500">{total} screens across all tenants.</p>
+        <h1 className="text-2xl font-bold text-espresso text-balance">All Screens</h1>
+        <p className="text-sm text-neutral-500 text-pretty tabular-nums">{total} screens across all tenants.</p>
       </div>
 
       <div className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-2.5" />
+          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
+            aria-label="Search screens"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             placeholder="Search screen name, ID, tenant, or site..."
@@ -57,6 +59,7 @@ export default function ScreensPage() {
           />
         </div>
         <select
+          aria-label="Filter screens by status"
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1) }}
           className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
@@ -68,7 +71,7 @@ export default function ScreensPage() {
         </select>
       </div>
 
-      {error && <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
+      {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
 
       <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <div className="overflow-x-auto">
@@ -104,7 +107,7 @@ export default function ScreensPage() {
                     <span className="text-xs text-neutral-500">{s.tenant_email}</span>
                   </td>
                   <td className="py-3 px-4 text-xs text-neutral-700">{s.site_name}</td>
-                  <td className="py-3 px-4 text-xs font-mono">{s.mirror_width || 1920}×{s.mirror_height || 1080}</td>
+                  <td className="py-3 px-4 text-xs font-mono tabular-nums">{s.mirror_width || 1920}×{s.mirror_height || 1080}</td>
                   <td className="py-3 px-4"><StatusBadge status={s.is_online ? 'online' : 'offline'} /></td>
                   <td className="py-3 px-4"><StatusBadge status={s.is_active ? 'active' : 'inactive'} /></td>
                   <td className="py-3 px-4 text-right">

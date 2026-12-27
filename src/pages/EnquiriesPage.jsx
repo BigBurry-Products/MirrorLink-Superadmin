@@ -36,8 +36,8 @@ export default function EnquiriesPage() {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-espresso">Enquiries</h1>
-        <button className={button} onClick={() => setRefresh(value => value + 1)}>Refresh</button>
+        <h1 className="text-2xl font-bold text-espresso text-balance">Enquiries</h1>
+        <button type="button" className={button} onClick={() => setRefresh(value => value + 1)}>Refresh</button>
       </div>
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {!result && !error && <p role="status">Loading enquiries…</p>}

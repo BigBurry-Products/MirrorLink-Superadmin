@@ -60,10 +60,10 @@ export default function FreeStreamerPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-espresso">FreeStreamer</h1>
-          <p className="text-sm text-espresso/70">Manage public channels and their background playlists.</p>
+          <h1 className="text-2xl font-bold text-espresso text-balance">FreeStreamer</h1>
+          <p className="text-sm text-espresso/70 text-pretty">Manage public channels and their background playlists.</p>
         </div>
-        <button className={button} disabled={busy} onClick={() => refresh().catch(err => setError(err.message))}>
+        <button type="button" className={button} disabled={busy} onClick={() => refresh().catch(err => setError(err.message))}>
           Refresh status
         </button>
       </div>
@@ -133,8 +133,8 @@ export default function FreeStreamerPage() {
               )}
             </div>
             <div className="flex flex-wrap gap-2">
-              <button className={button} disabled={busy || !drafts[slug]} onClick={() => run('SaveFreeStreamerDraft', { slug, playlist }, slug)}>Save draft</button>
-              <button className={`${button} bg-espresso text-white`} disabled={busy || queued || !playlist.length} onClick={() => run('PublishFreeStreamer', { slug, playlist }, slug)}>Publish playlist</button>
+              <button type="button" className={button} disabled={busy || !drafts[slug]} onClick={() => run('SaveFreeStreamerDraft', { slug, playlist }, slug)}>Save draft</button>
+              <button type="button" className={`${button} bg-espresso text-white`} disabled={busy || queued || !playlist.length} onClick={() => run('PublishFreeStreamer', { slug, playlist }, slug)}>Publish playlist</button>
               <a className={button} href={url.href} target="_blank" rel="noreferrer">Open public viewer</a>
             </div>
             <label className="block text-sm font-semibold">

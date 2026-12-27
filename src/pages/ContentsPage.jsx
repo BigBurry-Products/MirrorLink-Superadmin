@@ -65,27 +65,29 @@ export default function ContentsPage() {
   const handleDelete = async (item) => {
     if (item.is_menu) return
     if (!window.confirm(`Delete "${item.content_title}" permanently?`)) return
+    setError('')
     try {
       await deleteContentAsSuperadmin(item._id)
       resetResults()
       setRevision(value => value + 1)
     } catch (err) {
-      alert(err.message)
+      setError(err.message)
     }
   }
 
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-espresso">All Contents</h1>
-        <p className="text-sm text-neutral-500">{total ? `Showing ${items.length} of ${total} media items and menus` : 'Media items and menus across all tenants.'}</p>
+        <h1 className="text-2xl font-bold text-espresso text-balance">All Contents</h1>
+        <p className="text-sm text-neutral-500 text-pretty tabular-nums">{total ? `Showing ${items.length} of ${total} media items and menus` : 'Media items and menus across all tenants.'}</p>
       </div>
 
       <div className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-2.5" />
+          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
+            aria-label="Search contents"
             value={search}
             onChange={(e) => { setSearch(e.target.value); resetResults() }}
             placeholder="Search by title, format, or tenant..."
@@ -93,6 +95,7 @@ export default function ContentsPage() {
           />
         </div>
         <select
+          aria-label="Filter contents by type"
           value={formatFilter}
           onChange={(e) => { setFormatFilter(e.target.value); resetResults() }}
           className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
@@ -152,7 +155,7 @@ export default function ContentsPage() {
                         onClick={() => handleDelete(item)}
                         className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" /> Delete
+                        <Trash2 className="size-3.5" aria-hidden="true" /> Delete
                       </button>
                     </div>
                   )}

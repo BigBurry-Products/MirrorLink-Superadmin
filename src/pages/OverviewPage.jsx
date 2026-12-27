@@ -16,31 +16,31 @@ function ScreenStatusChart({ metrics, loading, onDetails }) {
   return (
     <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="screen-status-heading">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="screen-status-heading" className="text-sm font-bold text-espresso">Live Screens</h2>
+        <h2 id="screen-status-heading" className="text-sm font-bold text-espresso text-balance">Live Screens</h2>
         <button type="button" onClick={onDetails} aria-haspopup="dialog"
           className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-semibold text-espresso hover:bg-neutral-50">
-          Details <ArrowRight className="h-3 w-3" />
+          Details <ArrowRight className="size-3" aria-hidden="true" />
         </button>
       </div>
       {enabled > 0 ? (
         <div className="flex flex-wrap items-center gap-5">
-          <div aria-hidden="true" className="h-28 w-28 shrink-0 rounded-full"
+          <div aria-hidden="true" className="size-28 shrink-0 rounded-full"
             style={{ background: `conic-gradient(#059669 ${share * 100}%, #fbbf24 0)` }} />
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-bold text-espresso">{live} of {enabled} enabled screens live</p>
-            <ul className="mt-2 space-y-2 text-sm text-neutral-700">
+            <p className="text-lg font-bold text-espresso tabular-nums">{live} of {enabled} enabled screens live</p>
+            <ul className="mt-2 space-y-2 text-sm text-neutral-700 tabular-nums">
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                <span className="size-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
                 {live} live · {percent.format(share)}
               </li>
               <li className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-400" aria-hidden="true" />
+                <span className="size-2.5 rounded-full bg-amber-400" aria-hidden="true" />
                 {offline} offline · {percent.format(offline / enabled)}
               </li>
             </ul>
           </div>
         </div>
-      ) : <p className="text-sm text-neutral-500">{loading ? 'Loading screens…' : 'No enabled screens to chart.'}</p>}
+      ) : <p className="text-sm text-neutral-500 text-pretty">{loading ? 'Loading screens…' : 'No enabled screens to chart.'}</p>}
     </section>
   )
 }
@@ -52,9 +52,9 @@ function PlanDistributionChart({ plans, loading }) {
   return (
     <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="plan-distribution-heading">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="plan-distribution-heading" className="text-sm font-bold text-espresso">Plan Distribution</h2>
+        <h2 id="plan-distribution-heading" className="text-sm font-bold text-espresso text-balance">Plan Distribution</h2>
         <Link to="/plans" className="inline-flex items-center gap-1 text-xs font-semibold text-espresso hover:underline">
-          Manage plans <ArrowRight className="h-3 w-3" />
+          Manage plans <ArrowRight className="size-3" aria-hidden="true" />
         </Link>
       </div>
       {plans.length ? (
@@ -147,8 +147,8 @@ export default function OverviewPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-espresso">Platform Overview</h1>
-          <p className="text-sm text-neutral-500">Live snapshot across all tenants, screens, media, and subscriptions.</p>
+          <h1 className="text-2xl font-bold text-espresso text-balance">Platform Overview</h1>
+          <p className="text-sm text-neutral-500 text-pretty">Live snapshot across all tenants, screens, media, and subscriptions.</p>
         </div>
         <button
           type="button"
@@ -156,13 +156,13 @@ export default function OverviewPage() {
           disabled={loading}
           className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-semibold cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh</span>
         </button>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>
+        <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
@@ -175,14 +175,14 @@ export default function OverviewPage() {
               className="bg-white rounded-2xl border border-neutral-200 p-5 hover:border-espresso/40 transition-colors flex flex-col justify-between gap-3"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wide">{card.label}</span>
-                <div className="w-9 h-9 rounded-xl bg-cream text-espresso flex items-center justify-center">
-                  <Icon className="w-4 h-4" />
+                <span className="text-xs font-semibold text-neutral-500 uppercase">{card.label}</span>
+                <div className="size-9 rounded-xl bg-cream text-espresso flex items-center justify-center shrink-0">
+                  <Icon className="size-4" aria-hidden="true" />
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-espresso">{card.value}</div>
-                <div className="text-xs text-neutral-500 mt-0.5">{card.sub}</div>
+                <div className="text-2xl font-bold text-espresso tabular-nums">{card.value}</div>
+                <div className="text-xs text-neutral-500 mt-0.5 text-pretty">{card.sub}</div>
               </div>
             </Link>
           )
@@ -198,9 +198,9 @@ export default function OverviewPage() {
 
       <section className="rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="recent-tenants-heading">
         <div className="flex items-center justify-between mb-4">
-          <h2 id="recent-tenants-heading" className="text-sm font-bold text-espresso">Recent Tenants</h2>
+          <h2 id="recent-tenants-heading" className="text-sm font-bold text-espresso text-balance">Recent Tenants</h2>
           <Link to="/tenants" className="text-xs font-semibold text-espresso hover:underline inline-flex items-center gap-1">
-            View all <ArrowRight className="w-3 h-3" />
+            View all <ArrowRight className="size-3" aria-hidden="true" />
           </Link>
         </div>
         <div className="overflow-x-auto">

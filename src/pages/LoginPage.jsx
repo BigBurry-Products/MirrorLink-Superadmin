@@ -26,30 +26,32 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream px-4">
+    <div className="min-h-dvh flex items-center justify-center bg-cream px-4">
       <div className="w-full max-w-md bg-white rounded-2xl border border-neutral-200 shadow-sm p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-espresso text-white flex items-center justify-center">
-            <Lock className="w-5 h-5" />
+          <div className="size-10 rounded-xl bg-espresso text-white flex items-center justify-center shrink-0">
+            <Lock className="size-5" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-espresso">ScreenPilot Superadmin</h1>
-            <p className="text-xs text-neutral-500">Platform operations, tenants & billing</p>
+            <h1 className="text-xl font-bold text-espresso text-balance">ScreenPilot Superadmin</h1>
+            <p className="text-xs text-neutral-500 text-pretty">Platform operations, tenants & billing</p>
           </div>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+          <div role="alert" className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-neutral-700 mb-1">Email or Username</label>
+            <label htmlFor="superadmin-email" className="block text-xs font-semibold text-neutral-700 mb-1">Email or Username</label>
             <input
+              id="superadmin-email"
               type="text"
               required
+              autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin"
@@ -58,10 +60,12 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-700 mb-1">Password</label>
+            <label htmlFor="superadmin-password" className="block text-xs font-semibold text-neutral-700 mb-1">Password</label>
             <input
+              id="superadmin-password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"

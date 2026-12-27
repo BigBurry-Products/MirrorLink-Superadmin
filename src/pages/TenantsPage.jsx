@@ -40,15 +40,16 @@ export default function TenantsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-espresso">Tenants</h1>
-        <p className="text-sm text-neutral-500">{total} registered administrator accounts.</p>
+        <h1 className="text-2xl font-bold text-espresso text-balance">Tenants</h1>
+        <p className="text-sm text-neutral-500 text-pretty tabular-nums">{total} registered administrator accounts.</p>
       </div>
 
       <div className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-2.5" />
+          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
+            aria-label="Search tenants"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             placeholder="Search by name, email, username, phone, or ID..."
@@ -56,6 +57,7 @@ export default function TenantsPage() {
           />
         </div>
         <select
+          aria-label="Filter by plan"
           value={planFilter}
           onChange={(e) => { setPlanFilter(e.target.value); setPage(1) }}
           className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
@@ -66,6 +68,7 @@ export default function TenantsPage() {
           ))}
         </select>
         <select
+          aria-label="Filter by subscription status"
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1) }}
           className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
@@ -78,7 +81,7 @@ export default function TenantsPage() {
         </select>
       </div>
 
-      {error && <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
+      {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
 
       <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
         <div className="overflow-x-auto">
@@ -109,11 +112,11 @@ export default function TenantsPage() {
                   </td>
                   <td className="py-3 px-4 text-xs font-medium text-neutral-800">{t.plan?.name}</td>
                   <td className="py-3 px-4"><StatusBadge status={t.subscription_status} /></td>
-                  <td className="py-3 px-4 text-right font-mono text-xs">{t.sites_count}</td>
-                  <td className="py-3 px-4 text-right font-mono text-xs">
+                  <td className="py-3 px-4 text-right font-mono text-xs tabular-nums">{t.sites_count}</td>
+                  <td className="py-3 px-4 text-right font-mono text-xs tabular-nums">
                     {t.screens_count} <span className="text-emerald-600">({t.online_screens_count})</span>
                   </td>
-                  <td className="py-3 px-4 text-right font-mono text-xs">{t.contents_count + (t.menus_count || 0)}</td>
+                  <td className="py-3 px-4 text-right font-mono text-xs tabular-nums">{t.contents_count + (t.menus_count || 0)}</td>
                   <td className="py-3 px-4 text-right">
                     <div className="inline-flex items-center gap-2">
                       <button
