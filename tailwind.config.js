@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        espresso: '#2A1810',
-        cream: '#FAF7F4',
+        espresso: '#18181b',
+        cream: '#f4f4f5',
       },
     },
   },

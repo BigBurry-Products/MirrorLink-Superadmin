@@ -1,19 +1,19 @@
 import React from 'react'
 
 const STYLES = {
-  active: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  online: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  inactive: 'bg-neutral-100 text-neutral-600 border-neutral-200',
-  offline: 'bg-neutral-100 text-neutral-500 border-neutral-200',
-  free: 'bg-amber-50 text-amber-800 border-amber-200',
-  cancelled: 'bg-rose-50 text-rose-700 border-rose-200',
-  expired: 'bg-rose-50 text-rose-700 border-rose-200',
-  halted: 'bg-orange-50 text-orange-700 border-orange-200',
+  active: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/70',
+  online: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/70',
+  inactive: 'bg-zinc-800 text-zinc-400 border-zinc-700',
+  offline: 'bg-zinc-800 text-zinc-400 border-zinc-700',
+  free: 'bg-amber-950/60 text-amber-300 border-amber-800/70',
+  cancelled: 'bg-rose-950/70 text-rose-300 border-rose-800/70',
+  expired: 'bg-rose-950/70 text-rose-300 border-rose-800/70',
+  halted: 'bg-orange-950/70 text-orange-300 border-orange-800/70',
 }
 
 export default function StatusBadge({ status, label }) {
   const key = String(status || 'inactive').toLowerCase()
-  const cls = STYLES[key] || 'bg-neutral-100 text-neutral-700 border-neutral-200'
+  const cls = STYLES[key] || 'bg-zinc-800 text-zinc-300 border-zinc-700'
   return (
     <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border capitalize ${cls}`}>
       {label || status || 'unknown'}

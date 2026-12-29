@@ -101,15 +101,15 @@ export default function PlansPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-espresso text-balance">Subscription Plans</h1>
-          <p className="text-sm text-neutral-500 text-pretty">Manage pricing tiers, limits, and active subscriber counts.</p>
+          <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Manage pricing tiers, limits, and active subscriber counts.</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-espresso hover:bg-neutral-800 text-white text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-espresso hover:bg-neutral-800 text-white text-xs font-semibold cursor-pointer"
         >
           <Plus className="size-4" aria-hidden="true" /> New Plan
         </button>

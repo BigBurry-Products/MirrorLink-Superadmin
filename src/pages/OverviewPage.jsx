@@ -145,16 +145,16 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-espresso text-balance">Platform Overview</h1>
-          <p className="text-sm text-neutral-500 text-pretty">Live snapshot across all tenants, screens, media, and subscriptions.</p>
+          <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Live snapshot across all tenants, screens, media, and subscriptions.</p>
         </div>
         <button
           type="button"
           onClick={load}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-espresso/15 bg-cream/60 hover:bg-cream text-xs font-semibold text-espresso cursor-pointer disabled:opacity-50 transition-colors"
         >
           <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh</span>
@@ -172,17 +172,17 @@ export default function OverviewPage() {
             <Link
               key={card.label}
               to={card.to}
-              className="bg-white rounded-2xl border border-neutral-200 p-5 hover:border-espresso/40 transition-colors flex flex-col justify-between gap-3"
+              className="group bg-white rounded-2xl border border-espresso/10 p-5 hover:border-espresso/30 hover:bg-cream/30 transition-colors flex flex-col justify-between gap-4"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-neutral-500 uppercase">{card.label}</span>
-                <div className="size-9 rounded-xl bg-cream text-espresso flex items-center justify-center shrink-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold text-neutral-500 uppercase">{card.label}</span>
+                <div className="size-8 rounded-lg bg-cream text-espresso border border-espresso/10 flex items-center justify-center shrink-0">
                   <Icon className="size-4" aria-hidden="true" />
                 </div>
               </div>
               <div>
                 <div className="text-2xl font-bold text-espresso tabular-nums">{card.value}</div>
-                <div className="text-xs text-neutral-500 mt-0.5 text-pretty">{card.sub}</div>
+                <div className="text-xs text-neutral-500 mt-1 text-pretty">{card.sub}</div>
               </div>
             </Link>
           )

@@ -34,12 +34,12 @@ export default function SubscriptionsPage() {
 
   return (
     <div className="space-y-5">
-      <div>
+      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5">
         <h1 className="text-2xl font-bold text-espresso text-balance">Subscription Tracking</h1>
-        <p className="text-sm text-neutral-500 text-pretty">Monitor billing cycles, Razorpay status, renewals, and cancellations.</p>
+        <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Monitor billing cycles, Razorpay status, renewals, and cancellations.</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col sm:flex-row gap-3">
+      <div className="bg-white rounded-2xl border border-espresso/10 p-4 flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
           <input
@@ -48,14 +48,14 @@ export default function SubscriptionsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tenant, email, or Razorpay subscription ID..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 text-sm outline-none focus:border-espresso"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-neutral-200 text-sm outline-none focus:border-espresso"
           />
         </div>
         <select
           aria-label="Filter by plan"
           value={planFilter}
           onChange={(e) => setPlanFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
         >
           <option value="all">All Plans</option>
           {plans.map((p) => (
@@ -66,7 +66,7 @@ export default function SubscriptionsPage() {
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
         >
           <option value="all">All Statuses</option>
           <option value="active">Active</option>
@@ -78,10 +78,10 @@ export default function SubscriptionsPage() {
 
       {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
 
-      <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+      <div className="bg-white rounded-2xl border border-espresso/10 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-neutral-50 border-b border-neutral-200 text-xs text-neutral-500 uppercase">
+            <thead className="bg-cream/60 border-b border-espresso/10 text-[11px] text-neutral-600 uppercase">
               <tr>
                 <th className="py-3 px-4 font-semibold">Tenant</th>
                 <th className="py-3 px-4 font-semibold">Plan</th>
