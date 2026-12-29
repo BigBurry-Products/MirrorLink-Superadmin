@@ -26,15 +26,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-dvh flex items-center justify-center bg-[#0d1b2a] px-4">
-      <div className="w-full max-w-sm bg-[#132438] rounded-xl border border-[#243e5c] p-6 sm:p-8">
+    <div className="min-h-dvh flex items-center justify-center bg-canvas px-4">
+      <div className="w-full max-w-sm bg-surface rounded-lg border border-line p-6 sm:p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="size-9 rounded-lg bg-slate-100 text-slate-900 flex items-center justify-center shrink-0">
+          <div className="size-9 rounded-lg bg-raised text-ink flex items-center justify-center shrink-0">
             <Lock className="size-4" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-slate-100 text-balance">ScreenPilot Admin</h1>
-            <p className="text-xs text-slate-400 text-pretty">Platform operations, tenants & billing</p>
+            <h1 className="text-lg font-medium text-ink text-balance">ScreenPilot Admin</h1>
+            <p className="text-xs text-muted text-pretty">Platform operations, tenants & billing</p>
           </div>
         </div>
 
@@ -46,7 +46,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="superadmin-email" className="block text-xs font-medium text-zinc-300 mb-1.5">Email or Username</label>
+            <label htmlFor="superadmin-email" className="block text-xs font-medium text-muted mb-1.5">Email or Username</label>
             <input
               id="superadmin-email"
               type="text"
@@ -55,12 +55,12 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin"
-              className="w-full px-3 py-2 rounded-lg border border-zinc-700 bg-[#091421] text-slate-100 placeholder:text-slate-500 text-sm outline-none focus:border-zinc-100"
+              className="w-full px-3 py-2 rounded-lg border border-control bg-canvas text-ink placeholder:text-muted text-sm outline-none focus:border-control"
             />
           </div>
 
           <div>
-            <label htmlFor="superadmin-password" className="block text-xs font-medium text-zinc-300 mb-1.5">Password</label>
+            <label htmlFor="superadmin-password" className="block text-xs font-medium text-muted mb-1.5">Password</label>
             <input
               id="superadmin-password"
               type="password"
@@ -69,14 +69,14 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
-              className="w-full px-3 py-2 rounded-lg border border-zinc-700 bg-[#091421] text-slate-100 placeholder:text-slate-500 text-sm outline-none focus:border-zinc-100"
+              className="w-full px-3 py-2 rounded-lg border border-control bg-canvas text-ink placeholder:text-muted text-sm outline-none focus:border-control"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-sm font-semibold transition-colors disabled:opacity-60 cursor-pointer"
+            className="w-full py-2.5 rounded-lg bg-accent hover:bg-accenthover text-ink text-sm font-medium transition-colors disabled:opacity-60 cursor-pointer"
           >
             {loading ? 'Signing in...' : 'Sign in'}
           </button>

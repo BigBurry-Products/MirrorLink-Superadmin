@@ -31,19 +31,19 @@ export default function EnquiriesPage() {
     return () => { active = false }
   }, [page, refresh])
 
-  const button = 'rounded border border-espresso/20 px-3 py-2 text-sm disabled:opacity-40'
+  const button = 'rounded border border-control px-3 py-2 text-sm disabled:opacity-40'
 
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-espresso text-balance">Enquiries</h1>
+        <h1 className="text-2xl font-medium text-ink text-balance">Enquiries</h1>
         <button type="button" className={button} onClick={() => setRefresh(value => value + 1)}>Refresh</button>
       </div>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-danger">{error}</p>}
       {!result && !error && <p role="status">Loading enquiries…</p>}
       {result?.enquiries.length === 0 && <p>No enquiries on this page.</p>}
       {result?.enquiries.map(enquiry => (
-        <details key={enquiry._id} className="rounded-lg border border-espresso/10 bg-white p-4">
+        <details key={enquiry._id} className="rounded-lg border border-line bg-surface p-4">
           <summary className="cursor-pointer break-words">
             <strong>{enquiry.category}</strong>
             {' · '}{enquiry.products.map(product => productNames[product]).join(', ')}
@@ -52,7 +52,7 @@ export default function EnquiriesPage() {
           <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
             {fields.filter(([key]) => enquiry[key]).map(([key, label]) => (
               <div key={key} className="min-w-0">
-                <dt className="font-semibold">{label}</dt>
+                <dt className="font-medium">{label}</dt>
                 <dd className="whitespace-pre-wrap break-words">{enquiry[key]}</dd>
               </div>
             ))}

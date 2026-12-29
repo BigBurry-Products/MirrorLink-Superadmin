@@ -101,44 +101,44 @@ export default function PlansPage() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-surface rounded-lg border border-line px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-espresso text-balance">Subscription Plans</h1>
-          <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Manage pricing tiers, limits, and active subscriber counts.</p>
+          <h1 className="text-2xl font-medium text-ink text-balance">Subscription Plans</h1>
+          <p className="text-sm text-muted mt-0.5 text-pretty">Manage pricing tiers, limits, and active subscriber counts.</p>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-espresso hover:bg-neutral-800 text-white text-xs font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accenthover text-white text-xs font-medium cursor-pointer"
         >
           <Plus className="size-4" aria-hidden="true" /> New Plan
         </button>
       </div>
 
-      {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
+      {error && <div role="alert" className="p-4 rounded-lg bg-dangerpanel border border-dangerline text-danger text-sm">{error}</div>}
 
       {loading ? (
-        <div className="py-12 text-center text-sm text-neutral-400">Loading plans...</div>
+        <div className="py-12 text-center text-sm text-muted">Loading plans...</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {plans.map((p) => (
-            <div key={p._id || p.plan_id} className="bg-white rounded-2xl border border-neutral-200 p-5 flex flex-col justify-between gap-4">
+            <div key={p._id || p.plan_id} className="bg-surface rounded-lg border border-line p-5 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h2 className="text-lg font-bold text-espresso">{p.name}</h2>
-                    <div className="text-[11px] font-mono text-neutral-400">{p.plan_id}</div>
+                    <h2 className="text-lg font-medium text-ink">{p.name}</h2>
+                    <div className="text-[11px] font-mono text-muted">{p.plan_id}</div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-cream text-espresso text-xs font-bold tabular-nums">
+                  <span className="px-2.5 py-1 rounded-full bg-raised text-ink text-xs font-medium tabular-nums">
                     {p.subscribers_count || 0} tenants
                   </span>
                 </div>
-                <div className="mt-3 text-2xl font-bold text-neutral-900 tabular-nums">
+                <div className="mt-3 text-2xl font-medium text-ink tabular-nums">
                   {formatCurrency(p.amount, p.currency || 'INR')}
-                  <span className="text-xs font-normal text-neutral-500"> / {p.period || 'monthly'}</span>
+                  <span className="text-xs font-normal text-muted"> / {p.period || 'monthly'}</span>
                 </div>
-                <p className="text-xs text-neutral-600 mt-2 text-pretty">{p.description}</p>
-                <div className="mt-4 grid grid-cols-2 gap-2 text-xs bg-neutral-50 rounded-xl p-3 border border-neutral-100 tabular-nums">
+                <p className="text-xs text-muted mt-2 text-pretty">{p.description}</p>
+                <div className="mt-4 grid grid-cols-2 gap-2 text-xs bg-raised rounded-lg p-3 border border-line tabular-nums">
                   <div>Sites: <strong>{p.sites ?? 'Unlimited'}</strong></div>
                   <div>Total screens: <strong>{p.max_mirrors ?? 'Unlimited'}</strong></div>
                   <div>Total Media: <strong>{p.total_contents ?? 'Unlimited'}</strong></div>
@@ -148,11 +148,11 @@ export default function PlansPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-100">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-line">
                 <button
                   type="button"
                   onClick={() => openEdit(p)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-200 hover:bg-neutral-50 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line hover:bg-raised text-xs font-medium cursor-pointer"
                 >
                   <Pencil className="size-3.5" aria-hidden="true" /> Edit
                 </button>
@@ -160,7 +160,7 @@ export default function PlansPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(p)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dangerline text-danger hover:bg-dangerpanel text-xs font-medium cursor-pointer"
                   >
                     <Trash2 className="size-3.5" aria-hidden="true" /> Delete
                   </button>
@@ -173,27 +173,27 @@ export default function PlansPage() {
 
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/50 flex items-start sm:items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="plan-modal-title"
         >
-          <form onSubmit={handleSubmit} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 my-8">
-            <h2 id="plan-modal-title" className="text-lg font-bold text-espresso text-balance">{form.plan_id ? 'Edit Subscription Plan' : 'Create Subscription Plan'}</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="col-span-2">
-                <label htmlFor="plan-name" className="block text-xs font-semibold text-neutral-700 mb-1">Display Name</label>
+          <form onSubmit={handleSubmit} className="bg-surface rounded-lg max-w-lg w-full p-4 sm:p-6 space-y-4 my-auto max-h-full overflow-y-auto">
+            <h2 id="plan-modal-title" className="text-lg font-medium text-ink text-balance">{form.plan_id ? 'Edit Subscription Plan' : 'Create Subscription Plan'}</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="col-span-1 sm:col-span-2">
+                <label htmlFor="plan-name" className="block text-xs font-medium text-ink mb-1">Display Name</label>
                 <input
                   id="plan-name"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="ScreenPilot Pro"
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-control text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="plan-amount" className="block text-xs font-semibold text-neutral-700 mb-1">Amount</label>
+                <label htmlFor="plan-amount" className="block text-xs font-medium text-ink mb-1">Amount</label>
                 <input
                   id="plan-amount"
                   type="number"
@@ -201,71 +201,71 @@ export default function PlansPage() {
                   required
                   value={form.amount}
                   onChange={(e) => setForm({ ...form, amount: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm tabular-nums"
+                  className="w-full px-3 py-2 rounded-lg border border-control text-sm tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="plan-currency" className="block text-xs font-semibold text-neutral-700 mb-1">Currency</label>
+                <label htmlFor="plan-currency" className="block text-xs font-medium text-ink mb-1">Currency</label>
                 <input
                   id="plan-currency"
                   value={form.currency}
                   onChange={(e) => setForm({ ...form, currency: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
+                  className="w-full px-3 py-2 rounded-lg border border-control text-sm"
                 />
               </div>
               <div>
-                <label htmlFor="plan-sites" className="block text-xs font-semibold text-neutral-700 mb-1">Total sites (blank = unlimited)</label>
+                <label htmlFor="plan-sites" className="block text-xs font-medium text-ink mb-1">Total sites (blank = unlimited)</label>
                 <input
                   id="plan-sites"
                   type="number" min="0" step="1"
                   value={form.sites}
                   onChange={(e) => setForm({ ...form, sites: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm tabular-nums"
+                  className="w-full px-3 py-2 rounded-lg border border-control text-sm tabular-nums"
                 />
               </div>
               <div>
-                <label htmlFor="plan-mirrors" className="block text-xs font-semibold text-neutral-700 mb-1">Total screens (blank = unlimited)</label>
+                <label htmlFor="plan-mirrors" className="block text-xs font-medium text-ink mb-1">Total screens (blank = unlimited)</label>
                 <input
                   id="plan-mirrors"
                   type="number" min="0" step="1"
                   value={form.max_mirrors}
                   onChange={(e) => setForm({ ...form, max_mirrors: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm tabular-nums"
+                  className="w-full px-3 py-2 rounded-lg border border-control text-sm tabular-nums"
                 />
               </div>
             </div>
-            <p className="text-xs text-neutral-600 text-pretty">Site and screen limits apply across the account. Multiple screens can be assigned to a site within the total screen allowance.</p>
+            <p className="text-xs text-muted text-pretty">Site and screen limits apply across the account. Multiple screens can be assigned to a site within the total screen allowance.</p>
             <div>
-              <label htmlFor="plan-desc" className="block text-xs font-semibold text-neutral-700 mb-1">Description</label>
+              <label htmlFor="plan-desc" className="block text-xs font-medium text-ink mb-1">Description</label>
               <input
                 id="plan-desc"
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-control text-sm"
               />
             </div>
             <div>
-              <label htmlFor="plan-benefits" className="block text-xs font-semibold text-neutral-700 mb-1">Benefits (one per line)</label>
+              <label htmlFor="plan-benefits" className="block text-xs font-medium text-ink mb-1">Benefits (one per line)</label>
               <textarea
                 id="plan-benefits"
                 rows={3}
                 value={form.benefits}
                 onChange={(e) => setForm({ ...form, benefits: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-neutral-300 text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-control text-sm"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-neutral-200 text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-line text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 rounded-xl bg-espresso text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-accent text-white text-xs font-medium cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Plan'}
               </button>

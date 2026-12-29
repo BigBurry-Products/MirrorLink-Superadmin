@@ -3,8 +3,8 @@ import React from 'react'
 const STYLES = {
   active: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/70',
   online: 'bg-emerald-950/70 text-emerald-300 border-emerald-800/70',
-  inactive: 'bg-zinc-800 text-zinc-400 border-zinc-700',
-  offline: 'bg-zinc-800 text-zinc-400 border-zinc-700',
+  inactive: 'bg-zinc-800 text-muted border-control',
+  offline: 'bg-zinc-800 text-muted border-control',
   free: 'bg-amber-950/60 text-amber-300 border-amber-800/70',
   cancelled: 'bg-rose-950/70 text-rose-300 border-rose-800/70',
   expired: 'bg-rose-950/70 text-rose-300 border-rose-800/70',
@@ -13,9 +13,9 @@ const STYLES = {
 
 export default function StatusBadge({ status, label }) {
   const key = String(status || 'inactive').toLowerCase()
-  const cls = STYLES[key] || 'bg-zinc-800 text-zinc-300 border-zinc-700'
+  const cls = STYLES[key] || 'bg-zinc-800 text-muted border-control'
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border capitalize ${cls}`}>
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border capitalize ${cls}`}>
       {label || status || 'unknown'}
     </span>
   )
