@@ -4,33 +4,40 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    background: #18212b;
   }
 
   body {
-    background-color: #faf8f4;
-    color: #09090b;
-    font-weight: 200;
-    @apply antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6, strong, b {
-    font-weight: 300 !important;
-  }
-
-  p, span, a, button, input, select, textarea, label, li, td, th, dt, dd, small, code {
-    font-weight: 200 !important;
+    @apply bg-canvas text-ink antialiased;
+    font-weight: 400;
+    overflow-wrap: anywhere;
   }
 
   :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    @apply outline-2 outline-offset-2 outline-neutral-900;
+    @apply outline outline-2 outline-offset-2 outline-muted;
+  }
+
+  :is(input, select, textarea) {
+    @apply bg-surface text-ink border-control;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  :is(input, textarea)::placeholder {
+    @apply text-muted;
+    opacity: .85;
+  }
+
+  @media (max-width: 767px) {
+    :is(input:not([type="file"]), select, textarea) { font-size: 16px; }
+    :is(button, a)[class*="border"] { min-height: 40px; }
+    .record-actions > * { max-width: 100%; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    *, *::before, *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -39,35 +46,35 @@
   }
 }
 
-main :is(h1, h2, h3, h4, h5, h6) {
-  font-weight: 700 !important;
-}
-
-/* Darker thin borders and crisp dark text in the pure-white content area */
-main :is(.text-espresso, .text-neutral-900, .text-neutral-800) {
-  color: #09090b !important;
-}
-
-main :is(.text-neutral-700, .text-neutral-600, .text-neutral-500, .text-neutral-400, .text-espresso\/70),
-footer :is(span, a) {
-  color: #3f3f46 !important;
-}
-
-main .bg-white {
-  background-color: #faf8f4 !important;
-}
-
-main :is(.border, .border-t, .border-b, .border-l, .border-r, .border-neutral-100, .border-neutral-200, .border-neutral-300, .border-espresso\/10, .border-espresso\/15, .border-espresso\/20),
-footer.border-t {
-  border-color: #0d1b2a !important;
-}
-
-main :is(.divide-neutral-100, .divide-neutral-200) > :not([hidden]) ~ :not([hidden]) {
-  border-color: #0d1b2a !important;
-}
-
-main :is(input, select, textarea) {
-  background-color: #faf8f4 !important;
-  border-color: #0d1b2a !important;
-  color: #09090b !important;
+@layer components {
+  .record-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: .875rem;
+  }
+  .record-card {
+    @apply bg-surface border border-line rounded-lg p-4 min-w-0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .875rem;
+    align-content: start;
+    font-size: .875rem;
+  }
+  .record-title {
+    @apply col-span-2 text-ink min-w-0 pb-3 border-b border-line;
+    font-size: 1rem;
+  }
+  .record-title > a { font-size: 1rem; }
+  .record-field { @apply min-w-0 text-sm; }
+  .record-label { @apply block text-xs text-muted mb-1; }
+  .record-wide { @apply col-span-2; }
+  .record-actions {
+    @apply col-span-2 flex flex-wrap items-center gap-2 pt-3 border-t border-line;
+  }
+  .record-actions :is(button, a) {
+    @apply inline-flex items-center justify-center min-h-10 px-3 py-2;
+  }
+  .record-empty {
+    @apply col-span-full rounded-lg border border-line bg-surface p-8 text-center text-sm text-muted;
+  }
 }

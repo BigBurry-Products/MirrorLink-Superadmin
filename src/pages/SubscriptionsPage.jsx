@@ -34,28 +34,28 @@ export default function SubscriptionsPage() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5">
-        <h1 className="text-2xl font-bold text-espresso text-balance">Subscription Tracking</h1>
-        <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Monitor billing cycles, Razorpay status, renewals, and cancellations.</p>
+      <div className="bg-surface rounded-lg border border-line px-6 py-5">
+        <h1 className="text-2xl font-medium text-ink text-balance">Subscription Tracking</h1>
+        <p className="text-sm text-muted mt-0.5 text-pretty">Monitor billing cycles, Razorpay status, renewals, and cancellations.</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-espresso/10 p-4 flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
+      <div className="bg-surface rounded-lg border border-line p-4 flex flex-col md:flex-row md:flex-wrap gap-3">
+        <div className="relative min-w-0 flex-1">
+          <Search className="size-4 text-muted absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
             aria-label="Search subscriptions"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tenant, email, or Razorpay subscription ID..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-neutral-200 text-sm outline-none focus:border-espresso"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-line text-sm outline-none focus:border-control"
           />
         </div>
         <select
           aria-label="Filter by plan"
           value={planFilter}
           onChange={(e) => setPlanFilter(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-line text-sm bg-surface outline-none focus:border-control"
         >
           <option value="all">All Plans</option>
           {plans.map((p) => (
@@ -66,7 +66,7 @@ export default function SubscriptionsPage() {
           aria-label="Filter by status"
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-line text-sm bg-surface outline-none focus:border-control"
         >
           <option value="all">All Statuses</option>
           <option value="active">Active</option>
@@ -76,69 +76,44 @@ export default function SubscriptionsPage() {
         </select>
       </div>
 
-      {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
+      {error && <div role="alert" className="p-4 rounded-lg bg-dangerpanel border border-dangerline text-danger text-sm">{error}</div>}
 
-      <div className="bg-white rounded-2xl border border-espresso/10 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-cream/60 border-b border-espresso/10 text-[11px] text-neutral-600 uppercase">
-              <tr>
-                <th className="py-3 px-4 font-semibold">Tenant</th>
-                <th className="py-3 px-4 font-semibold">Plan</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-                <th className="py-3 px-4 font-semibold">Razorpay Sub ID</th>
-                <th className="py-3 px-4 font-semibold">Cycle End</th>
-                <th className="py-3 px-4 font-semibold text-right">Paid Cycles</th>
-                <th className="py-3 px-4 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
+      <div className="space-y-3 min-w-0">
+        <div className="min-w-0">
+          <div className="record-grid">
               {loading ? (
-                <tr><td colSpan={7} className="py-10 text-center text-neutral-400">Loading subscriptions...</td></tr>
+                <p className="record-empty" role="status">Loading subscriptions...</p>
               ) : rows.length === 0 ? (
-                <tr><td colSpan={7} className="py-10 text-center text-neutral-400">No subscriptions found.</td></tr>
+                <p className="record-empty" role="status">No subscriptions found.</p>
               ) : rows.map((r) => (
-                <tr key={r.tenant_id} className="hover:bg-neutral-50/80">
-                  <td className="py-3 px-4">
-                    <Link to={`/tenants/${r.tenant_id}`} className="font-semibold text-espresso hover:underline block">
+                <article key={r.tenant_id} className="record-card">
+                  <div className="record-title"><Link to={`/tenants/${r.tenant_id}`} className="font-medium text-ink hover:underline block">
                       {r.tenant_name}
                     </Link>
-                    <span className="text-xs text-neutral-500">{r.tenant_email}</span>
-                  </td>
-                  <td className="py-3 px-4">
-                    <div className="text-xs font-semibold text-neutral-900">{r.plan_name}</div>
-                    <div className="text-[11px] text-neutral-500">{formatCurrency(r.amount, r.currency)}</div>
-                  </td>
-                  <td className="py-3 px-4">
-                    <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="text-xs text-muted">{r.tenant_email}</span></div>
+                  <div className="record-field"><span className="record-label">Plan</span><div><div className="text-xs font-medium text-ink">{r.plan_name}</div>
+                    <div className="text-[11px] text-muted">{formatCurrency(r.amount, r.currency)}</div></div></div>
+                  <div className="record-field"><span className="record-label">Status</span><div><div className="flex items-center gap-1.5 flex-wrap">
                       <StatusBadge status={r.status} />
                       {r.cancel_at_cycle_end && (
-                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-warningpanel text-warning border border-warningline">
                           Cancels at end
                         </span>
                       )}
-                    </div>
-                  </td>
-                  <td className="py-3 px-4 font-mono text-xs text-neutral-600">
-                    {r.razorpay_subscription_id || '—'}
-                  </td>
-                  <td className="py-3 px-4 text-xs text-neutral-600">{formatDate(r.current_end)}</td>
-                  <td className="py-3 px-4 text-right font-mono text-xs">
-                    {r.paid_count || 0}{r.total_count ? ` / ${r.total_count}` : ''}
-                  </td>
-                  <td className="py-3 px-4 text-right">
-                    <button
+                    </div></div></div>
+                  <div className="record-field record-wide"><span className="record-label">Razorpay Sub ID</span><div>{r.razorpay_subscription_id || '—'}</div></div>
+                  <div className="record-field"><span className="record-label">Cycle End</span><div>{formatDate(r.current_end)}</div></div>
+                  <div className="record-field"><span className="record-label">Paid Cycles</span><div>{r.paid_count || 0}{r.total_count ? ` / ${r.total_count}` : ''}</div></div>
+                  <div className="record-actions"><button
                       type="button"
                       onClick={() => setEditingSub(r)}
-                      className="px-2.5 py-1 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-xs font-semibold text-espresso cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg border border-line hover:bg-raised text-xs font-medium text-ink cursor-pointer"
                     >
                       Change Plan
-                    </button>
-                  </td>
-                </tr>
+                    </button></div>
+                </article>
               ))}
-            </tbody>
-          </table>
+            </div>
         </div>
       </div>
 

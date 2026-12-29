@@ -41,28 +41,28 @@ export default function ScreensPage() {
 
   return (
     <div className="space-y-5">
-      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5">
-        <h1 className="text-2xl font-bold text-espresso text-balance">All Screens</h1>
-        <p className="text-sm text-neutral-600 mt-0.5 text-pretty tabular-nums">{total} screens across all tenants.</p>
+      <div className="bg-surface rounded-lg border border-line px-6 py-5">
+        <h1 className="text-2xl font-medium text-ink text-balance">All Screens</h1>
+        <p className="text-sm text-muted mt-0.5 text-pretty tabular-nums">{total} screens across all tenants.</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-espresso/10 p-4 flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
+      <div className="bg-surface rounded-lg border border-line p-4 flex flex-col md:flex-row md:flex-wrap gap-3">
+        <div className="relative min-w-0 flex-1">
+          <Search className="size-4 text-muted absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
             aria-label="Search screens"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             placeholder="Search screen name, ID, tenant, or site..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-neutral-200 text-sm outline-none focus:border-espresso"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-line text-sm outline-none focus:border-control"
           />
         </div>
         <select
           aria-label="Filter screens by status"
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1) }}
-          className="px-3 py-2 rounded-lg border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-line text-sm bg-surface outline-none focus:border-control"
         >
           <option value="all">All Screens</option>
           <option value="online">Online Now</option>
@@ -71,58 +71,39 @@ export default function ScreensPage() {
         </select>
       </div>
 
-      {error && <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>}
+      {error && <div role="alert" className="p-4 rounded-lg bg-dangerpanel border border-dangerline text-danger text-sm">{error}</div>}
 
-      <div className="bg-white rounded-2xl border border-espresso/10 overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-cream/60 border-b border-espresso/10 text-[11px] text-neutral-600 uppercase">
-              <tr>
-                <th className="py-3 px-4 font-semibold">Screen</th>
-                <th className="py-3 px-4 font-semibold">Tenant</th>
-                <th className="py-3 px-4 font-semibold">Site</th>
-                <th className="py-3 px-4 font-semibold">Resolution</th>
-                <th className="py-3 px-4 font-semibold">Online</th>
-                <th className="py-3 px-4 font-semibold">Status</th>
-                <th className="py-3 px-4 font-semibold text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
+      <div className="space-y-3 min-w-0">
+        <div className="min-w-0">
+          <div className="record-grid">
               {loading ? (
-                <tr><td colSpan={7} className="py-10 text-center text-neutral-400">Loading screens...</td></tr>
+                <p className="record-empty" role="status">Loading screens...</p>
               ) : screens.length === 0 ? (
-                <tr><td colSpan={7} className="py-10 text-center text-neutral-400">No screens found.</td></tr>
+                <p className="record-empty" role="status">No screens found.</p>
               ) : screens.map((s) => (
-                <tr key={s._id} className="hover:bg-neutral-50/80">
-                  <td className="py-3 px-4">
-                    <Link to={`/screens/${encodeURIComponent(s._id)}`} className="block font-semibold text-espresso underline">
+                <article key={s._id} className="record-card">
+                  <div className="record-title"><Link to={`/screens/${encodeURIComponent(s._id)}`} className="block font-medium text-ink underline">
                       {s.mirror_name || 'Unnamed Screen'}
                     </Link>
-                    <div className="text-[11px] font-mono text-neutral-400">{s._id}</div>
-                  </td>
-                  <td className="py-3 px-4">
-                    <Link to={`/tenants/${s.tenant_id}`} className="font-medium text-espresso hover:underline block">
+                    <div className="text-[11px] font-mono text-muted">{s._id}</div></div>
+                  <div className="record-field record-wide"><span className="record-label">Tenant</span><div><Link to={`/tenants/${s.tenant_id}`} className="font-medium text-ink hover:underline block">
                       {s.tenant_name}
                     </Link>
-                    <span className="text-xs text-neutral-500">{s.tenant_email}</span>
-                  </td>
-                  <td className="py-3 px-4 text-xs text-neutral-700">{s.site_name}</td>
-                  <td className="py-3 px-4 text-xs font-mono tabular-nums">{s.mirror_width || 1920}×{s.mirror_height || 1080}</td>
-                  <td className="py-3 px-4"><StatusBadge status={s.is_online ? 'online' : 'offline'} /></td>
-                  <td className="py-3 px-4"><StatusBadge status={s.is_active ? 'active' : 'inactive'} /></td>
-                  <td className="py-3 px-4 text-right">
-                    <button
+                    <span className="text-xs text-muted">{s.tenant_email}</span></div></div>
+                  <div className="record-field"><span className="record-label">Site</span><div>{s.site_name}</div></div>
+                  <div className="record-field"><span className="record-label">Resolution</span><div>{s.mirror_width || 1920}×{s.mirror_height || 1080}</div></div>
+                  <div className="record-field"><span className="record-label">Online</span><div><StatusBadge status={s.is_online ? 'online' : 'offline'} /></div></div>
+                  <div className="record-field"><span className="record-label">Status</span><div><StatusBadge status={s.is_active ? 'active' : 'inactive'} /></div></div>
+                  <div className="record-actions"><button
                       type="button"
                       onClick={() => handleToggle(s)}
-                      className="px-3 py-1 rounded-lg border border-neutral-200 hover:bg-neutral-100 text-xs font-semibold cursor-pointer"
+                      className="px-3 py-1 rounded-lg border border-line hover:bg-raised text-xs font-medium cursor-pointer"
                     >
                       {s.is_active ? 'Disable' : 'Enable'}
-                    </button>
-                  </td>
-                </tr>
+                    </button></div>
+                </article>
               ))}
-            </tbody>
-          </table>
+            </div>
         </div>
       </div>
     </div>

@@ -14,11 +14,11 @@ function ScreenStatusChart({ metrics, loading, onDetails }) {
   const share = enabled ? live / enabled : 0
 
   return (
-    <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="screen-status-heading">
+    <section className="min-w-0 rounded-lg border border-line bg-surface p-5" aria-labelledby="screen-status-heading">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="screen-status-heading" className="text-sm font-bold text-espresso text-balance">Live Screens</h2>
+        <h2 id="screen-status-heading" className="text-sm font-medium text-ink text-balance">Live Screens</h2>
         <button type="button" onClick={onDetails} aria-haspopup="dialog"
-          className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 px-3 py-2 text-xs font-semibold text-espresso hover:bg-neutral-50">
+          className="inline-flex items-center gap-1 rounded-lg border border-line px-3 py-2 text-xs font-medium text-ink hover:bg-raised">
           Details <ArrowRight className="size-3" aria-hidden="true" />
         </button>
       </div>
@@ -27,8 +27,8 @@ function ScreenStatusChart({ metrics, loading, onDetails }) {
           <div aria-hidden="true" className="size-28 shrink-0 rounded-full"
             style={{ background: `conic-gradient(#059669 ${share * 100}%, #fbbf24 0)` }} />
           <div className="min-w-0 flex-1">
-            <p className="text-lg font-bold text-espresso tabular-nums">{live} of {enabled} enabled screens live</p>
-            <ul className="mt-2 space-y-2 text-sm text-neutral-700 tabular-nums">
+            <p className="text-lg font-medium text-ink tabular-nums">{live} of {enabled} enabled screens live</p>
+            <ul className="mt-2 space-y-2 text-sm text-ink tabular-nums">
               <li className="flex items-center gap-2">
                 <span className="size-2.5 rounded-full bg-emerald-600" aria-hidden="true" />
                 {live} live · {percent.format(share)}
@@ -40,7 +40,7 @@ function ScreenStatusChart({ metrics, loading, onDetails }) {
             </ul>
           </div>
         </div>
-      ) : <p className="text-sm text-neutral-500 text-pretty">{loading ? 'Loading screens…' : 'No enabled screens to chart.'}</p>}
+      ) : <p className="text-sm text-muted text-pretty">{loading ? 'Loading screens…' : 'No enabled screens to chart.'}</p>}
     </section>
   )
 }
@@ -50,10 +50,10 @@ function PlanDistributionChart({ plans, loading }) {
   const sorted = [...plans].sort((a, b) => Number(a.plan_id == null) - Number(b.plan_id == null) || b.count - a.count)
 
   return (
-    <section className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="plan-distribution-heading">
+    <section className="min-w-0 rounded-lg border border-line bg-surface p-5" aria-labelledby="plan-distribution-heading">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 id="plan-distribution-heading" className="text-sm font-bold text-espresso text-balance">Plan Distribution</h2>
-        <Link to="/plans" className="inline-flex items-center gap-1 text-xs font-semibold text-espresso hover:underline">
+        <h2 id="plan-distribution-heading" className="text-sm font-medium text-ink text-balance">Plan Distribution</h2>
+        <Link to="/plans" className="inline-flex items-center gap-1 text-xs font-medium text-ink hover:underline">
           Manage plans <ArrowRight className="size-3" aria-hidden="true" />
         </Link>
       </div>
@@ -64,19 +64,19 @@ function PlanDistributionChart({ plans, loading }) {
             return (
               <li key={plan.plan_id ?? 'old-plans'}>
                 <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-                  <span className="font-semibold text-neutral-900">{plan.name}</span>
-                  <span className="tabular-nums text-neutral-600">
+                  <span className="font-medium text-ink">{plan.name}</span>
+                  <span className="tabular-nums text-muted">
                     {plan.count} {plan.count === 1 ? 'tenant' : 'tenants'} · {percent.format(share)}
                   </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-neutral-100" aria-hidden="true">
+                <div className="h-2 overflow-hidden rounded-full bg-raised" aria-hidden="true">
                   <div className={`h-full rounded-full ${plan.plan_id == null ? "bg-amber-500" : "bg-emerald-600"}`} style={{ width: `${share * 100}%` }} />
                 </div>
               </li>
             )
           })}
         </ul>
-      ) : <p className="text-xs text-neutral-500">{loading ? 'Loading plans…' : 'No plan data available.'}</p>}
+      ) : <p className="text-xs text-muted">{loading ? 'Loading plans…' : 'No plan data available.'}</p>}
     </section>
   )
 }
@@ -145,16 +145,16 @@ export default function OverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-espresso/10 px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-surface rounded-lg border border-line px-6 py-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-espresso text-balance">Platform Overview</h1>
-          <p className="text-sm text-neutral-600 mt-0.5 text-pretty">Live snapshot across all tenants, screens, media, and subscriptions.</p>
+          <h1 className="text-2xl font-medium text-ink text-balance">Platform Overview</h1>
+          <p className="text-sm text-muted mt-0.5 text-pretty">Live snapshot across all tenants, screens, media, and subscriptions.</p>
         </div>
         <button
           type="button"
           onClick={load}
           disabled={loading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-espresso/15 bg-cream/60 hover:bg-cream text-xs font-semibold text-espresso cursor-pointer disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-line bg-raised hover:bg-raised text-xs font-medium text-ink cursor-pointer disabled:opacity-50 transition-colors"
         >
           <RefreshCw className={`size-3.5 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
           <span>Refresh</span>
@@ -162,7 +162,7 @@ export default function OverviewPage() {
       </div>
 
       {error && (
-        <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">{error}</div>
+        <div role="alert" className="p-4 rounded-lg bg-dangerpanel border border-dangerline text-danger text-sm">{error}</div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
@@ -172,17 +172,17 @@ export default function OverviewPage() {
             <Link
               key={card.label}
               to={card.to}
-              className="group bg-white rounded-2xl border border-espresso/10 p-5 hover:border-espresso/30 hover:bg-cream/30 transition-colors flex flex-col justify-between gap-4"
+              className="group bg-surface rounded-lg border border-line p-5 hover:border-control hover:bg-raised transition-colors flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold text-neutral-500 uppercase">{card.label}</span>
-                <div className="size-8 rounded-lg bg-cream text-espresso border border-espresso/10 flex items-center justify-center shrink-0">
+                <span className="text-[11px] font-medium text-muted uppercase">{card.label}</span>
+                <div className="size-8 rounded-lg bg-raised text-ink border border-line flex items-center justify-center shrink-0">
                   <Icon className="size-4" aria-hidden="true" />
                 </div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-espresso tabular-nums">{card.value}</div>
-                <div className="text-xs text-neutral-500 mt-1 text-pretty">{card.sub}</div>
+                <div className="text-2xl font-medium text-ink tabular-nums">{card.value}</div>
+                <div className="text-xs text-muted mt-1 text-pretty">{card.sub}</div>
               </div>
             </Link>
           )
@@ -196,39 +196,26 @@ export default function OverviewPage() {
 
       {showScreenDetails && <ScreenPresenceDetails onClose={() => setShowScreenDetails(false)} />}
 
-      <section className="rounded-2xl border border-neutral-200 bg-white p-5" aria-labelledby="recent-tenants-heading">
+      <section className="rounded-lg border border-line bg-surface p-5" aria-labelledby="recent-tenants-heading">
         <div className="flex items-center justify-between mb-4">
-          <h2 id="recent-tenants-heading" className="text-sm font-bold text-espresso text-balance">Recent Tenants</h2>
-          <Link to="/tenants" className="text-xs font-semibold text-espresso hover:underline inline-flex items-center gap-1">
+          <h2 id="recent-tenants-heading" className="text-sm font-medium text-ink text-balance">Recent Tenants</h2>
+          <Link to="/tenants" className="text-xs font-medium text-ink hover:underline inline-flex items-center gap-1">
             View all <ArrowRight className="size-3" aria-hidden="true" />
           </Link>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-neutral-200 text-xs text-neutral-500 uppercase">
-                <th className="py-2 pr-4 font-semibold">Tenant</th>
-                <th className="py-2 pr-4 font-semibold">Plan</th>
-                <th className="py-2 font-semibold">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-neutral-100">
+        <div className="min-w-0">
+          <div className="record-grid">
               {(data?.recent_tenants || []).map((t) => (
-                <tr key={t._id} className="hover:bg-neutral-50">
-                  <td className="py-2.5 pr-4">
-                    <Link to={`/tenants/${t._id}`} className="font-semibold text-espresso hover:underline block">
+                <article key={t._id} className="record-card">
+                  <div className="record-title"><Link to={`/tenants/${t._id}`} className="font-medium text-ink hover:underline block">
                       {t.full_name || t.username || t.email}
                     </Link>
-                    <span className="text-xs text-neutral-500">{t.email || t.username}</span>
-                  </td>
-                  <td className="py-2.5 pr-4 text-xs font-medium text-neutral-700">{t.plan?.name}</td>
-                  <td className="py-2.5">
-                    <StatusBadge status={t.subscription_status} />
-                  </td>
-                </tr>
+                    <span className="text-xs text-muted">{t.email || t.username}</span></div>
+                  <div className="record-field"><span className="record-label">Plan</span><div>{t.plan?.name}</div></div>
+                  <div className="record-field"><span className="record-label">Status</span><div><StatusBadge status={t.subscription_status} /></div></div>
+                </article>
               ))}
-            </tbody>
-          </table>
+            </div>
         </div>
       </section>
     </div>

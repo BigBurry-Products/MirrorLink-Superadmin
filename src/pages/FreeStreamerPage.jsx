@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { superadminRequest } from '../api/superadminApi'
 
 const VIEWER_URL = import.meta.env.VITE_VIEWER_URL || 'https://screen.bigburry.com/'
-const button = 'rounded-lg border border-espresso/20 px-3 py-2 text-sm font-semibold disabled:opacity-40'
+const button = 'rounded-lg border border-control px-3 py-2 text-sm font-medium disabled:opacity-40'
 
 export default function FreeStreamerPage() {
   const [data, setData] = useState(null)
@@ -60,24 +60,24 @@ export default function FreeStreamerPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-espresso text-balance">FreeStreamer</h1>
-          <p className="text-sm text-espresso/70 text-pretty">Manage public channels and their background playlists.</p>
+          <h1 className="text-2xl font-medium text-ink text-balance">FreeStreamer</h1>
+          <p className="text-sm text-muted text-pretty">Manage public channels and their background playlists.</p>
         </div>
         <button type="button" className={button} disabled={busy} onClick={() => refresh().catch(err => setError(err.message))}>
           Refresh status
         </button>
       </div>
-      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-lg bg-dangerpanel p-3 text-sm text-danger">{error}</p>}
       {data && data.channels.length < 3 && (
         <button className={button} disabled={busy} onClick={() => run('InitializeFreeStreamer')}>
           Set up category screens
         </button>
       )}
       {data && data.channels.length > 0 && (
-        <label className="block rounded-xl border border-espresso/10 bg-white p-4 text-sm">
-          <span className="block font-semibold">Upload FreeStreamer media</span>
-          <span className="mb-2 block text-espresso/70">MP4, JPEG, or PNG up to 50 MiB</span>
-          <input type="file" accept=".mp4,.jpg,.jpeg,.png" disabled={busy} onChange={upload} />
+        <label className="block rounded-lg border border-line bg-surface p-4 text-sm">
+          <span className="block font-medium">Upload FreeStreamer media</span>
+          <span className="mb-2 block text-muted">MP4, JPEG, or PNG up to 50 MiB</span>
+          <input className="w-full" type="file" accept=".mp4,.jpg,.jpeg,.png" disabled={busy} onChange={upload} />
         </label>
       )}
       {data?.channels.map(channel => {
@@ -98,25 +98,25 @@ export default function FreeStreamerPage() {
         }
 
         return (
-          <section key={slug} className="space-y-4 rounded-xl border border-espresso/10 bg-white p-5">
+          <section key={slug} className="space-y-4 rounded-lg border border-line bg-surface p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold text-espresso">{name}</h2>
-                <p className="text-sm capitalize text-espresso/70" role="status">{status}</p>
+                <h2 className="text-lg font-medium text-ink">{name}</h2>
+                <p className="text-sm capitalize text-muted" role="status">{status}</p>
               </div>
               <button className={button} disabled={busy} onClick={() => run('SetFreeStreamerActive', { slug, active: !active })}>
                 {active ? 'Take offline' : 'Enable public playback'}
               </button>
             </div>
-            {update.error && <p className="text-sm text-red-800">{update.error}</p>}
-            <ol className="space-y-2">
+            {update.error && <p className="text-sm text-danger">{update.error}</p>}
+            <ol className="record-grid">
               {playlist.map((id, index) => (
-                <li key={`${index}-${id}`} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-cream/60 p-2 text-sm">
-                  <span className="min-w-0 flex-1 truncate font-medium">{data.media.find(item => item.id === id)?.title || 'Unavailable media'}</span>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                <li key={`${index}-${id}`} className="flex flex-col gap-3 rounded-lg border border-line bg-raised p-3 text-sm min-w-0">
+                  <span className="min-w-0 break-words font-medium">{data.media.find(item => item.id === id)?.title || 'Unavailable media'}</span>
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <button type="button" className={button} aria-label={`Move item ${index + 1} up`} disabled={busy || index === 0} onClick={() => move(index, -1)}>↑</button>
                     <button type="button" className={button} aria-label={`Move item ${index + 1} down`} disabled={busy || index === playlist.length - 1} onClick={() => move(index, 1)}>↓</button>
-                    <button type="button" className="rounded-lg border border-red-200 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40" disabled={busy} onClick={() => setPlaylist(playlist.filter((_, i) => i !== index))}>Remove</button>
+                    <button type="button" className="rounded-lg border border-dangerline bg-surface px-3 py-2 text-sm font-medium text-danger hover:bg-dangerpanel disabled:opacity-40" disabled={busy} onClick={() => setPlaylist(playlist.filter((_, i) => i !== index))}>Remove</button>
                   </div>
                 </li>
               ))}
@@ -127,17 +127,17 @@ export default function FreeStreamerPage() {
                 {data.media.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
               </select>
               {playlist.length > 0 && (
-                <button type="button" className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:opacity-40" disabled={busy} onClick={() => setPlaylist([])}>
+                <button type="button" className="rounded-lg border border-dangerline px-3 py-2 text-sm font-medium text-danger hover:bg-dangerpanel disabled:opacity-40" disabled={busy} onClick={() => setPlaylist([])}>
                   Clear playlist
                 </button>
               )}
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" className={button} disabled={busy || !drafts[slug]} onClick={() => run('SaveFreeStreamerDraft', { slug, playlist }, slug)}>Save draft</button>
-              <button type="button" className={`${button} bg-espresso text-white`} disabled={busy || queued || !playlist.length} onClick={() => run('PublishFreeStreamer', { slug, playlist }, slug)}>Publish playlist</button>
+              <button type="button" className={`${button} bg-accent text-white`} disabled={busy || queued || !playlist.length} onClick={() => run('PublishFreeStreamer', { slug, playlist }, slug)}>Publish playlist</button>
               <a className={button} href={url.href} target="_blank" rel="noreferrer">Open public viewer</a>
             </div>
-            <label className="block text-sm font-semibold">
+            <label className="block text-sm font-medium">
               Website embed
               <textarea readOnly value={embed} onFocus={event => event.target.select()} rows={2} className="mt-1 block w-full rounded-lg border p-2 font-mono text-xs font-normal" />
             </label>

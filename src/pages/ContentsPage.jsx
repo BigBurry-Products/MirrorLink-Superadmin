@@ -78,27 +78,27 @@ export default function ContentsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold text-espresso text-balance">All Contents</h1>
-        <p className="text-sm text-neutral-500 text-pretty tabular-nums">{total ? `Showing ${items.length} of ${total} media items and menus` : 'Media items and menus across all tenants.'}</p>
+        <h1 className="text-2xl font-medium text-ink text-balance">All Contents</h1>
+        <p className="text-sm text-muted text-pretty tabular-nums">{total ? `Showing ${items.length} of ${total} media items and menus` : 'Media items and menus across all tenants.'}</p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-neutral-200 p-4 flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="size-4 text-neutral-400 absolute left-3 top-2.5" aria-hidden="true" />
+      <div className="bg-surface rounded-lg border border-line p-4 flex flex-col md:flex-row md:flex-wrap gap-3">
+        <div className="relative min-w-0 flex-1">
+          <Search className="size-4 text-muted absolute left-3 top-2.5" aria-hidden="true" />
           <input
             type="text"
             aria-label="Search contents"
             value={search}
             onChange={(e) => { setSearch(e.target.value); resetResults() }}
             placeholder="Search by title, format, or tenant..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-neutral-200 text-sm outline-none focus:border-espresso"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-line text-sm outline-none focus:border-control"
           />
         </div>
         <select
           aria-label="Filter contents by type"
           value={formatFilter}
           onChange={(e) => { setFormatFilter(e.target.value); resetResults() }}
-          className="px-3 py-2 rounded-xl border border-neutral-200 text-sm bg-white outline-none focus:border-espresso"
+          className="px-3 py-2 rounded-lg border border-line text-sm bg-surface outline-none focus:border-control"
         >
           <option value="all">All Types</option>
           <option value="images">Images</option>
@@ -108,14 +108,14 @@ export default function ContentsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dangerline bg-dangerpanel p-4 text-sm text-danger">
           <span>{error}</span>
-          <button type="button" className="font-semibold underline" onClick={() => setRevision(value => value + 1)}>Retry</button>
+          <button type="button" className="font-medium underline" onClick={() => setRevision(value => value + 1)}>Retry</button>
         </div>
       )}
 
       {!loading && !error && items.length === 0 && (
-        <div className="rounded-2xl border border-neutral-200 bg-white py-12 text-center text-sm text-neutral-500">No contents found.</div>
+        <div className="rounded-lg border border-line bg-surface py-12 text-center text-sm text-muted">No contents found.</div>
       )}
       {items.length > 0 && (
         <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 2xl:columns-4">
@@ -123,8 +123,8 @@ export default function ContentsPage() {
             const vid = isVideoContent(item)
             const preview = item.thumbnail_url || (!vid && (item.preview_url || item.content_url))
             return (
-              <div key={contentKey(item)} className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-2xl border border-neutral-200 bg-white align-top">
-                <div className="relative bg-neutral-900">
+              <div key={contentKey(item)} className="mb-4 inline-block w-full break-inside-avoid overflow-hidden rounded-lg border border-line bg-surface align-top">
+                <div className="relative bg-media">
                   {preview ? (
                     <img
                       src={preview}
@@ -135,7 +135,7 @@ export default function ContentsPage() {
                     />
                   ) : <div className="aspect-video" />}
                   {vid && (
-                    <span className="absolute inset-0 bg-black/25 flex items-center justify-center text-white text-sm font-bold">▶</span>
+                    <span className="absolute inset-0 bg-black/25 flex items-center justify-center text-white text-sm font-medium">▶</span>
                   )}
                   <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 text-white text-[10px] font-mono uppercase">
                     {item.content_format || 'media'}
@@ -143,8 +143,8 @@ export default function ContentsPage() {
                 </div>
                 <div className="p-3 flex-1 flex flex-col justify-between gap-2">
                   <div>
-                    <div className="text-sm font-semibold text-neutral-900 truncate">{item.content_title || 'Untitled'}</div>
-                    <Link to={`/tenants/${item.tenant_id}`} className="text-xs text-espresso hover:underline truncate block">
+                    <div className="text-sm font-medium text-ink truncate">{item.content_title || 'Untitled'}</div>
+                    <Link to={`/tenants/${item.tenant_id}`} className="text-xs text-ink hover:underline truncate block">
                       {item.tenant_name}
                     </Link>
                   </div>
@@ -153,7 +153,7 @@ export default function ContentsPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(item)}
-                        className="inline-flex items-center gap-1 text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 text-xs text-danger hover:text-danger font-medium cursor-pointer"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" /> Delete
                       </button>
@@ -166,13 +166,13 @@ export default function ContentsPage() {
         </div>
       )}
       {loading && (
-        <p role="status" className="py-4 text-center text-sm text-neutral-500">
+        <p role="status" className="py-4 text-center text-sm text-muted">
           {items.length ? 'Loading more contents…' : 'Loading contents…'}
         </p>
       )}
       {canLoadMore && (
         typeof IntersectionObserver === 'undefined' ? (
-          <button type="button" className="rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm"
+          <button type="button" className="rounded-lg border border-line bg-surface px-3 py-2 text-sm"
             onClick={() => setPage(current => current + 1)}>Load more</button>
         ) : <div ref={nextPageMarker} className="h-px" aria-hidden="true" />
       )}
